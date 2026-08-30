@@ -1,0 +1,86 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "CropDoc - AI Crop Disease Identification Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create an image input interface that supports both live camera capture and file upload for crop disease analysis",
+      "acceptanceCriteria": [
+        "Users can activate device camera to capture live images",
+        "Users can upload images from their device storage",
+        "Both input methods feed into the disease identification system"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ImageCapture.tsx",
+          "operation": "create",
+          "description": "Create a component that provides both camera capture and file upload functionality. Use the camera component's useCamera hook to support live camera capture with preview. Verify the component's usage instructions before implementing. Include a file input for upload capability. Ensure both methods produce File objects compatible with the disease identification flow. Display the captured/uploaded image preview before analysis submission."
+        },
+        {
+          "path": "frontend/src/pages/AnalyzePage.tsx",
+          "operation": "create",
+          "description": "Create the main analysis page that integrates ImageCapture component. Handle image submission to the backend identifyDisease capability. Manage loading states during analysis. Display results using the ResultsDisplay component. Include navigation back to capture another image."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AnalyzePage into the application router. Add route for /analyze path. Ensure navigation from the main entry point to the analyze page is accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Display disease identification results with prevention recommendations in a clear, user-friendly format",
+      "acceptanceCriteria": [
+        "Results show identified disease name and affected crop type",
+        "Prevention recommendations are displayed prominently",
+        "Interface shows confidence level of the identification",
+        "Results for healthy plants or non-crops are clearly communicated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ResultsDisplay.tsx",
+          "operation": "create",
+          "description": "Create a component to display disease identification results. Show disease name, crop type, confidence percentage, symptoms, and visual diagnosis. Display prevention recommendations and treatment options prominently in separate sections. Handle edge cases for healthy plants and non-crop detections with appropriate messaging. Use crop-specific icons from generated assets: frontend/public/assets/generated/icon-rice.dim_128x128.png, frontend/public/assets/generated/icon-millet.dim_128x128.png, frontend/public/assets/generated/icon-wheat.dim_128x128.png, frontend/public/assets/generated/icon-tomato.dim_128x128.png. Include visual cues from the DiseaseInfo data."
+        },
+        {
+          "path": "frontend/src/components/ConfidenceIndicator.tsx",
+          "operation": "create",
+          "description": "Create a reusable component to visualize confidence levels (0-100%) with color-coded indicators. Use green for high confidence (>80%), yellow for medium (50-80%), and red for low (<50%). Display percentage value prominently."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design a cohesive agricultural theme with earthy, natural tones (greens, browns, warm earth colors) that reflects the farming domain, using clean typography and intuitive layout patterns suitable for farmers and agricultural professionals",
+      "acceptanceCriteria": [
+        "Color palette uses natural, agricultural-inspired tones",
+        "Typography is clear and accessible for diverse user literacy levels",
+        "Layout emphasizes ease of use for quick disease checks in field conditions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with agricultural theme. Define CSS custom properties for earthy color palette: primary greens (#2d5016, #4a7c2c), browns (#6b4423, #8b5a3c), warm earth tones (#c9a961, #e8d4a2). Set background colors and text colors that reflect natural farming aesthetics. Ensure high contrast for accessibility in outdoor field conditions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with agricultural color scheme. Add custom colors for primary (greens), secondary (browns), accent (warm earth tones). Configure typography for clarity with increased base font size (16px minimum) and readable line heights. Add custom spacing that works well for touch targets in field use."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component with agricultural branding. Include the generated hero banner frontend/public/assets/generated/hero-crops.dim_1200x400.png at the top of the main layout. Apply consistent padding, spacing, and responsive behavior. Use clean, intuitive navigation suitable for farmers with varying tech literacy levels."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application routes with the Layout component to ensure consistent branding and theme across all pages."
+        }
+      ]
+    }
+  ]
+}

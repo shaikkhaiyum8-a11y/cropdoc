@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Agricultural color palette - Light mode */
+        --background: 0.98 0.01 120;
+        --foreground: 0.20 0.02 140;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.02 140;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.02 140;
+        
+        /* Primary: Deep forest green */
+        --primary: 0.35 0.12 145;
+        --primary-foreground: 0.98 0.01 120;
+        
+        /* Secondary: Rich earth brown */
+        --secondary: 0.45 0.08 45;
+        --secondary-foreground: 0.98 0.01 120;
+        
+        --muted: 0.94 0.02 120;
+        --muted-foreground: 0.50 0.03 140;
+        
+        /* Accent: Warm golden wheat */
+        --accent: 0.80 0.10 75;
+        --accent-foreground: 0.25 0.02 140;
+        
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 120;
+        
+        --border: 0.88 0.02 120;
+        --input: 0.88 0.02 120;
+        --ring: 0.35 0.12 145;
+        
+        --chart-1: 0.60 0.18 145;
+        --chart-2: 0.65 0.15 75;
+        --chart-3: 0.50 0.12 45;
+        --chart-4: 0.70 0.10 100;
+        --chart-5: 0.55 0.20 25;
+    }
+
+    .dark {
+        /* Agricultural color palette - Dark mode */
+        --background: 0.15 0.02 140;
+        --foreground: 0.95 0.01 120;
+        
+        --card: 0.20 0.02 140;
+        --card-foreground: 0.95 0.01 120;
+        
+        --popover: 0.18 0.02 140;
+        --popover-foreground: 0.95 0.01 120;
+        
+        /* Primary: Bright leaf green */
+        --primary: 0.65 0.15 145;
+        --primary-foreground: 0.15 0.02 140;
+        
+        /* Secondary: Light earth tone */
+        --secondary: 0.55 0.10 45;
+        --secondary-foreground: 0.95 0.01 120;
+        
+        --muted: 0.25 0.02 140;
+        --muted-foreground: 0.65 0.03 120;
+        
+        /* Accent: Golden harvest */
+        --accent: 0.75 0.12 75;
+        --accent-foreground: 0.15 0.02 140;
+        
+        --destructive: 0.60 0.25 25;
+        --destructive-foreground: 0.15 0.02 140;
+        
+        --border: 0.30 0.02 140;
+        --input: 0.30 0.02 140;
+        --ring: 0.65 0.15 145;
+        
+        --chart-1: 0.55 0.20 145;
+        --chart-2: 0.70 0.18 75;
+        --chart-3: 0.60 0.15 45;
+        --chart-4: 0.65 0.12 100;
+        --chart-5: 0.60 0.22 25;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer components {
+    .container {
+        @apply mx-auto px-4 sm:px-6 lg:px-8;
+    }
+}

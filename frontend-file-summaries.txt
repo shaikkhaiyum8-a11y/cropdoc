@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for home page and analyze page, wrapped in a Layout component.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring hero section with CropDoc branding, how-it-works cards, and supported crops display with crop icons.",
+  "frontend/src/pages/AnalyzePage.tsx": "Main analysis page that handles image capture/upload, disease identification via backend, and displays results with loading states.",
+  "frontend/src/components/Layout.tsx": "Application layout wrapper with header navigation, hero banner image, main content outlet, and footer with attribution.",
+  "frontend/src/components/ImageCapture.tsx": "Component providing dual input methods (camera capture and file upload) using the useCamera hook with error handling and preview.",
+  "frontend/src/components/ResultsDisplay.tsx": "Displays disease identification results including crop type, symptoms, prevention strategies, treatments, and recommendations with confidence indicator.",
+  "frontend/src/components/ConfidenceIndicator.tsx": "Visual component showing confidence percentage with color-coded progress bar (green/yellow/red) based on confidence level, using Tailwind's child selector syntax to style the progress indicator.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend integration including getAllDiseases, getDisease, and identifyDisease mutations.",
+  "frontend/src/index.css": "Global styles with agricultural-themed OKLCH color system featuring earthy greens, browns, and warm tones for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with agricultural color palette, custom spacing, shadows, and typography optimized for field use."
+}

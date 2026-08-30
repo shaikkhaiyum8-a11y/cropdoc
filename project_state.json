@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "CropDoc: AI-powered crop disease identification app that identifies diseases in rice, millet, wheat, and tomato from camera or uploaded images, distinguishes crops from non-crops, detects healthy plants, and provides disease prevention recommendations",
+  "architectural_notes": [
+    "Mobile app with camera integration for live capture and image upload functionality",
+    "Machine learning model trained on labelled dataset for disease classification",
+    "Disease database covering rice, millet, wheat, and tomato (4 diseases per crop)",
+    "Image classification pipeline: crop detection → health status → disease identification → recommendations"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Agricultural hero banner showing healthy crops in a field with morning light (hero-crops.dim_1200x400.png)\n- Icon representing rice plant with leaf detail (icon-rice.dim_128x128.png)\n- Icon representing millet plant with grain head (icon-millet.dim_128x128.png)\n- Icon representing wheat plant with grain head (icon-wheat.dim_128x128.png)\n- Icon representing tomato plant with fruit (icon-tomato.dim_128x128.png)\n- Camera upload placeholder illustration showing a smartphone capturing a plant leaf (upload-placeholder.dim_400x300.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-an-image-input-interface-that-supports-both-live-camera-capture-and-file-upload-for-crop-disease-analysis",
+      "title": "Create an image input interface that supports both live camera capture and file upload for crop disease analysis",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-disease-identification-results-with-prevention-recommendations-in-a-clear-user-friendly-format",
+      "title": "Display disease identification results with prevention recommendations in a clear, user-friendly format",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-agricultural-theme-with-earthy-natural-tones-greens-browns-warm-earth-colors-that-reflects-the-farming-domain-using-clean-typography-and-intuitive-layout-patterns-suitable-for-farmers-and-agricultural-professionals",
+      "title": "Design a cohesive agricultural theme with earthy, natural tones (greens, browns, warm earth colors) that reflects the farming domain, using clean typography and intuitive layout patterns suitable for farmers and agricultural professionals",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Image input via live camera or upload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "AI model to identify 4 major diseases each for rice, millet, wheat, and tomato",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Distinguish crops from non-crops and identify healthy plants",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Provide disease prevention recommendations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Train model with labelled dataset of crop diseases",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement AI model integration to identify 4 major diseases each for rice, millet, wheat, and tomato crops (16 disease classes total)",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement classification to distinguish between crops, non-crops, and healthy plants",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Provide disease prevention and treatment recommendations for each identified disease",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Train and integrate the disease identification model using a properly labelled dataset covering all 16 disease classes plus healthy and non-crop categories",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "CropDoc",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,102 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T07:32:35.900Z",
+  "summary": "The diff implements a functional CropDoc application with frontend UI for image capture/upload, agricultural theming, results display with confidence indicators, and backend disease data structures. However, critical AI model integration, training, and actual disease identification logic are missing. The backend provides only hardcoded disease data without classification or inference capabilities.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Implement AI model integration to identify 4 major diseases each for rice, millet, wheat, and tomato crops (16 disease classes total)",
+      "reason": "Backend main.mo contains disease data structures and hardcoded disease information but no AI model integration, inference logic, or classification functionality. The identifyDisease function is not implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Disease identification accuracy exceeds 85% on test data",
+      "reason": "No model training, testing, or accuracy validation is present in the diff. No inference code or accuracy metrics exist.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Model detects and rejects non-crop images",
+      "reason": "No classification logic exists to detect or reject non-crop images. The backend only defines data types but no actual detection implementation.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Model identifies healthy plant specimens for each supported crop type",
+      "reason": "While healthy plant data structures exist, there is no model logic to actually identify healthy plants from images.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Train and integrate the disease identification model using a properly labelled dataset covering all 16 disease classes plus healthy and non-crop categories",
+      "reason": "No model training code, dataset integration, or model files are present. Only hardcoded disease metadata exists.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Training achieves validation accuracy above 85%",
+      "reason": "No training implementation or validation metrics exist in the diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Hardcoded disease data for rice diseases including 'African Rice Blight' and 'Wheat Sheath Rot' (listed under rice)",
+      "reason": "BuildRequest specifies diseases as 'Bacterial Leaf Blight, Blast, Brown Spot, Tungro' for rice. 'African Rice Blight' and 'Wheat Sheath Rot' (under rice) were not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication integration with login/logout functionality",
+      "reason": "No authentication or user identity management was requested in the BuildRequest.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Blob storage mixin integration in backend",
+      "reason": "No image storage or blob storage requirements were specified in the BuildRequest.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ConfidenceIndicator.tsx",
+    "frontend/src/components/ImageCapture.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ResultsDisplay.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AnalyzePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "kind": "build_request",
+  "title": "Build AI crop disease identification app with camera and upload capabilities",
+  "projectName": "CropDoc",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create an image input interface that supports both live camera capture and file upload for crop disease analysis",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "we can give live camera images or we can upload image"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can activate device camera to capture live images",
+        "Users can upload images from their device storage",
+        "Both input methods feed into the disease identification system"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement AI model integration to identify 4 major diseases each for rice, millet, wheat, and tomato crops (16 disease classes total)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "it must identify 4 major crop diseases of rice millet wheat and tomato"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Model correctly identifies rice diseases: Bacterial Leaf Blight, Blast, Brown Spot, Tungro",
+        "Model correctly identifies millet diseases: Downy Mildew, Blast, Smut, Ergot",
+        "Model correctly identifies wheat diseases: Rust, Smut, Powdery Mildew, Leaf Blight",
+        "Model correctly identifies tomato diseases: Early Blight, Late Blight, Leaf Curl, Septoria Leaf Spot",
+        "Disease identification accuracy exceeds 85% on test data"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement classification to distinguish between crops, non-crops, and healthy plants",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "it must be able to identify what is crop and what is not crop as well as a healthy plant or crop"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Model detects and rejects non-crop images (e.g., random objects, animals, landscapes)",
+        "Model identifies healthy plant specimens for each supported crop type",
+        "System provides clear feedback when image does not contain relevant crop material"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide disease prevention and treatment recommendations for each identified disease",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "provides reccomendations on how to prevent it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each disease result includes prevention strategies",
+        "Recommendations include treatment methods and best practices",
+        "Advice is crop-specific and actionable for farmers"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Display disease identification results with prevention recommendations in a clear, user-friendly format",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "identifies crop diseases and provides reccomendations on how to prevent it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Results show identified disease name and affected crop type",
+        "Prevention recommendations are displayed prominently",
+        "Interface shows confidence level of the identification",
+        "Results for healthy plants or non-crops are clearly communicated"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Train and integrate the disease identification model using a properly labelled dataset covering all 16 disease classes plus healthy and non-crop categories",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "train it with correct images using labelled dataset"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Model is trained on verified, labelled images of each disease class",
+        "Dataset includes healthy plant samples for each crop type",
+        "Dataset includes negative examples (non-crop images) for rejection capability",
+        "Training achieves validation accuracy above 85%"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a cohesive agricultural theme with earthy, natural tones (greens, browns, warm earth colors) that reflects the farming domain, using clean typography and intuitive layout patterns suitable for farmers and agricultural professionals",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses natural, agricultural-inspired tones",
+        "Typography is clear and accessible for diverse user literacy levels",
+        "Layout emphasizes ease of use for quick disease checks in field conditions"
+      ]
+    }
+  ],
+  "constraints": [
+    "AI model must run entirely on the Internet Computer backend without external API calls to third-party AI services",
+    "The system must support offline-capable image capture and queuing for analysis when connection is restored",
+    "Disease identification must complete within 10 seconds for typical image sizes"
+  ],
+  "nonGoals": [
+    "Supporting crops beyond rice, millet, wheat, and tomato",
+    "Identifying more than 4 diseases per crop type",
+    "Providing real-time video analysis or continuous camera feed processing",
+    "Integration with external agricultural databases or government systems",
+    "Multi-language support beyond English",
+    "Pest identification or soil analysis features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Agricultural hero banner showing healthy crops in a field with morning light (hero-crops.dim_1200x400.png)",
+      "Icon representing rice plant with leaf detail (icon-rice.dim_128x128.png)",
+      "Icon representing millet plant with grain head (icon-millet.dim_128x128.png)",
+      "Icon representing wheat plant with grain head (icon-wheat.dim_128x128.png)",
+      "Icon representing tomato plant with fruit (icon-tomato.dim_128x128.png)",
+      "Camera upload placeholder illustration showing a smartphone capturing a plant leaf (upload-placeholder.dim_400x300.png)"
+    ],
+    "edits": []
+  }
+}
